@@ -1,8 +1,15 @@
 # Reef
 
-Reef stops AI agents from connecting to MCP servers they shouldn't trust. It is a signed registry plus a proxy that checks every server at the handshake, before any tool call runs.
+<table>
+<tr><td align="center" width="2000">
+<br>
+<h1>Won an NVIDIA DGX Spark</h1>
+<h3>Winner, Track 1, TechEx 2026 Hackathon</h3>
+<p>Agent Security &amp; AI Governance, 140+ teams in the track<br><a href="https://www.veea.com/events/techex-2026-hackathon">Read the official recap</a></p>
+</td></tr>
+</table>
 
-**Won an NVIDIA DGX Spark at the TechEx 2026 Hackathon.** Track 1 winner, Agent Security & AI Governance, 140+ teams. [Official recap](https://www.veea.com/events/techex-2026-hackathon)
+Reef stops AI agents from connecting to MCP servers they shouldn't trust. It is a signed registry plus a proxy that checks every server at the handshake, before any tool call runs.
 
 [Live demo](https://reef-mcp-registry.vercel.app) | [Run it locally](#run-it) | [Full write-up](./readme/DEEP_DIVE.md)
 
@@ -70,11 +77,11 @@ The hosted demo runs on sample data. Run it locally to attack the real thing.
 | [`reef/control-plane/atlas/`](./reef/control-plane/atlas/) | The signed registry. Python, FastAPI, ed25519 |
 | [`reef/control-plane/policy_bus/`](./reef/control-plane/policy_bus/) | Sends signed policy updates to the proxies over gRPC |
 | [`reef/control-plane/dast_a/`](./reef/control-plane/dast_a/) | The attacker. A PPO agent plus the four packs above |
-| [`reef/control-plane/quote/`](./reef/control-plane/quote/) | Turns the audit log into a [signed PDF report](./reef/control-plane/quote/samples/sample-ria.pdf) |
+| [`reef/control-plane/quote/`](./reef/control-plane/quote/) | Turns the audit log into a [signed PDF report](./reef/control-plane/quote/samples/sample-ria.pdf). The sample's signing key is public and for demo use only |
 | [`reef/stage-ui/`](./reef/stage-ui/), [`victim/`](./victim/) | Dashboard and the app we attack. Next.js |
 
 ## Team
 
-[Yashash Sheshagiri](https://github.com/Yashash4), [Gajanand V Dhayagode](https://github.com/gajanand27-05) and [Likith B S](https://github.com/LikithBS-15). The project started at [Yashash4/reef-mcp-registry](https://github.com/Yashash4/reef-mcp-registry) and its commit history is kept here.
-
-MIT licensed. The key that signs the sample PDF is public and for demo use only.
+- [Likith B S](https://github.com/LikithBS-15)
+- [Yashash Sheshagiri](https://github.com/Yashash4)
+- [Gajanand V Dhayagode](https://github.com/gajanand27-05)
