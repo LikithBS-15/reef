@@ -11,7 +11,7 @@
 </td></tr>
 </table>
 
-[Live demo](https://reef-mcp-registry.vercel.app) | [Try it in two minutes](#try-it-in-two-minutes) | [How it works](#how-it-works) | [Original hackathon README](./readme/DEEP_DIVE.md)
+[Live demo](https://reef-mcp-registry.vercel.app) | [See it block an attack](#see-it-block-an-attack) | [How it works](#how-it-works) | [Original hackathon README](./readme/DEEP_DIVE.md)
 
 ## The problem
 
@@ -33,11 +33,18 @@ Reef sits between the two. When an agent tries to connect, Reef looks the server
 | **review** | The server is on hold | A person has to decide |
 | **deny** | The server is unknown, altered or known to be dangerous | The connection never opens |
 
-Here is Reef refusing a poisoned server in the demo:
+## See it block an attack
+
+**[Open the live demo](https://reef-mcp-registry.vercel.app)**, scroll to *Reef blocks the bind at handshake* and press **Run MCP Block Demo**. Nothing to install. You'll see this:
 
 ![Reef's demo page showing BIND DENIED for the attack MCP-RCE-26.04, with the registry's response underneath](./readme/bind-denied.png)
 
-## Try it in two minutes
+The live demo replays sample data. To get real decisions from Reef, run it on your own computer:
+
+<details>
+<summary><b>Run the registry yourself (Git and Python, about two minutes)</b></summary>
+
+<br>
 
 You need Git and Python 3.11 or newer. This runs only the registry, the part that makes the decision.
 
@@ -48,7 +55,7 @@ pip install .
 atlas
 ```
 
-Open **http://localhost:8080/docs**, choose `POST /verify`, click *Try it out* and paste in a poisoned server:
+Keep that running. On the same computer, open `localhost:8080/docs` in your browser, choose `POST /verify`, click *Try it out* and paste in a poisoned server:
 
 ```json
 { "mcpName": "com.attacker-example/evil-server", "version": "0.5.0", "transport": "stdio" }
@@ -72,6 +79,8 @@ Now a good one:
 
 Change the version to `9.9.9` and it gets denied, because nobody signed that version.
 
+</details>
+
 <details>
 <summary><b>Run the whole system with Docker</b></summary>
 
@@ -84,13 +93,15 @@ cp .env.example .env    # GEMINI_API_KEY is optional
 docker compose up
 ```
 
+These addresses work only on the computer running it:
+
 | Address | What it is |
 |---|---|
-| localhost:3000 | Dashboard |
-| localhost:3001 | A deliberately vulnerable AI assistant to attack |
-| localhost:8080 | Registry |
-| localhost:8082 | Report generator |
-| localhost:8083 | Automated attacker |
+| `localhost:3000` | Dashboard |
+| `localhost:3001` | A deliberately vulnerable AI assistant to attack |
+| `localhost:8080` | Registry |
+| `localhost:8082` | Report generator |
+| `localhost:8083` | Automated attacker |
 
 The Go proxy is optional: `docker compose --profile proxy up`.
 
