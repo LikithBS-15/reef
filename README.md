@@ -11,7 +11,7 @@
 </td></tr>
 </table>
 
-[Live demo](https://reef-mcp-registry.vercel.app) | [Try it in two minutes](#try-it-in-two-minutes) | [How it works](#how-it-works) | [Full write-up](./readme/DEEP_DIVE.md)
+[Live demo](https://reef-mcp-registry.vercel.app) | [Try it in two minutes](#try-it-in-two-minutes) | [How it works](#how-it-works) | [Original hackathon README](./readme/DEEP_DIVE.md)
 
 ## The problem
 
@@ -115,7 +115,7 @@ The registry runs six checks. Failing any one of them means **deny**.
 | Exact version | Is this the version that was signed? |
 | SDK version | Is it built on an SDK with the known flaw? |
 | Program fingerprint | Is the program that starts the one that was signed? |
-| Connection type | Is it connecting in a way the publisher declared? |
+| Connection type | If it starts a program on your machine, is that program's fingerprint on file? |
 | Tools | Is it offering only the tools it declared? |
 
 If the registry is down, slow or returns nonsense, the answer is also **deny**. Reef never lets a server through because something broke.
@@ -148,6 +148,7 @@ go test ./...
 - **A signature is not a code review.** It proves who published a server and that it hasn't changed. It can't prove the publisher is honest.
 - **The registry contains demo data.** Its 50 servers are examples, signed with keys made on your machine at first start. They are not signatures from the real publishers.
 - **Some checks rely on what gets reported.** The program fingerprint and tool list are compared only when the connecting side sends them.
+- **It doesn't yet tie a server to its declared connection types.** A server signed for local use only is still allowed over HTTP.
 - **The hosted demo runs on sample data.** To attack the real thing, run it locally.
 
 ## Find your way around the code
